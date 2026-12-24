@@ -1,86 +1,36 @@
-# 📈 Hackathon Data Ruppin – Forecasting Municipal Service Calls
+# Ruppin Data Hackathon 2025 · Municipal service forecasting
 
-This project was developed as part of the **Hackathon Data Challenge 2025** at Ruppin Academic Center.
+**3rd place at Ruppin Academic Center** · [Try the forecasting game and dashboard](https://mevaserzehoray.com/ruppin/index.html?lang=en) · [Competition slides](presentation/Hackathon%20Data.pdf)
 
-🏆 We proudly achieved **3rd place** in the competition!
+How many service requests should Emek Hefer expect, and how long might they take to resolve? Our team used historical municipal records to explore both questions. In the demo, make a prediction and compare it with the model and the actual outcome.
 
-It aims to improve municipal service quality in Emek Hefer by predicting:
+## My contribution
 
-- ✉️ **The volume of incoming service calls** per topic and date.
-- ⏳ **The estimated handling time** for a given request.
+I worked on preprocessing, modeling and LSTM evaluation. I introduced explainable AI (XAI) to the team so we could investigate individual forecasts. A useful question for a dispatcher was **what would have to change for this forecast to be different?**
 
-We built a smart system to assist the municipality in **planning resources** and **updating citizens** with estimated response times.
+We used LIME to approximate the model's behavior near an individual prediction and counterfactual examples to explore alternative inputs. These explanations describe model behavior and cannot establish cause and effect.
 
----
+## Engineering decisions
 
-## 🧠 What We Did
+- **Separate the prediction tasks.** A forecast of request volume helps with staffing. Handling time is a separate question about individual cases.
+- **Give the model context.** We combined request records with weather, calendar and service categories.
+- **Compare model families.** We tried tree ensembles, an MLP and LSTM models for volume, and an LSTM for handling time. We considered MAE, RMSE and R² together. MAE expresses the typical absolute error in the original units.
 
-### ✍️ Data Preparation
+## Explore the original work
 
-- Merged service request data with external **weather data**.
-- Created new features: holidays, moving averages, one-hot encoding for categorical features (topics, dates).
-- Built two labeled datasets:
-  1. For predicting **call volumes**.
-  2. For predicting **handling duration**.
+1. [Explore the records](notebooks/Data_Exploration_EDA.ipynb) and [inspect the preparation steps](notebooks/Data_Preprocessing_EDA.ipynb).
+2. Compare [tree models](notebooks/GB_XGB_No_TempR.ipynb) with the [LSTM notebook](notebooks/LSTM_Model.ipynb).
+3. Review the [handling-time model](notebooks/LSTM_TreatmentDuration_Predictor.ipynb) and [figures](images/).
 
-### ⚖️ Models Trained
+The notebooks document the competition submission. Reproducing training requires the original municipal data, which is excluded from this repository. The portfolio includes later work on chronological evaluation and closure probabilities. The competition placement applies to the original submission.
 
-#### ⚡ Call Volume Forecasting:
-
-- Random Forest
-- Gradient Boosting
-- XGBoost
-- MLP (Neural Network)
-- LSTM (RNN)
-
-#### ⏳ Handling Time Prediction:
-
-- LSTM Neural Network
-
-Each model was evaluated using MAE, RMSE, and R^2.
-
-✅ The addition of **momentum features (moving averages)** significantly improved model performance: boosting **R² from 0.45 to 0.7**.
-
----
-
-## 💪 Notable Features
-
-- **Momentum-based features**: moving averages of recent days.
-- **Weather-based features**: rainfall indicators.
-- **Temporal features**: year, month, weekday (in Hebrew).
-- **Topic-specific predictions**: per service type (e.g., garbage, pests, public lighting).
-- **XAI**: explainability using LIME and counterfactuals.
-
----
-
-## 📄 Project Structure
-
-```
-├── data/                # Cleaned datasets ready for modeling
-├── images/              # Visualizations and plots
-├── notebooks/           # Model training, evaluation, prediction
-├── presentation/        # Final slides for demo day
-├── .gitignore
-└── README.md
-```
-
----
-
-## 🗕️ How the Municipality Benefits
-
-- ⏰ Forecast load spikes (e.g., holidays, seasonal topics)
-- 🧠 Allocate teams based on predicted need
-- 🥵 Improve response time estimates sent to citizens
-
----
-
-## 👥 Contributors
+## Contributors
 
 - [@mevaser](https://github.com/mevaser) – modeling, preprocessing, and LSTM evaluation
 - [@galazulay3](https://github.com/galazulay3) – modeling, creative feature engineering, and joint data preparation
 
 ---
 
-## 💼 License
+## License
 
 This project is open for educational use and collaboration. Credit is appreciated.
