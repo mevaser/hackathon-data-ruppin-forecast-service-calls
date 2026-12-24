@@ -34,3 +34,11 @@ Thumbs.db
 
 # Ignore Google Drive mount (if accidentally synced)
 content/drive/
+
+# Local experimental inputs and outputs
+*.csv
+*.cbm
+*.parquet
+coverage.json
+catboost_info/
+.ruff_cache/
