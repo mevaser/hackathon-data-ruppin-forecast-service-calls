@@ -1,4 +1,4 @@
-# Ruppin Data Hackathon 2025 · Municipal service forecasting
+# [![Ruppin Data Hackathon — open the interactive demo](.github/cover.png)](https://mevaserzehoray.com/ruppin/index.html?lang=en)
 
 **3rd place at Ruppin Academic Center** · [Try the forecasting game and dashboard](https://mevaserzehoray.com/ruppin/index.html?lang=en) · [Competition slides](presentation/Hackathon%20Data.pdf)
 
