@@ -1,5 +1,9 @@
 # [![Ruppin Data Hackathon — open the interactive demo](.github/cover.png)](https://mevaserzehoray.com/ruppin/index.html?lang=en)
 
+**[Try the demo](https://mevaserzehoray.com/ruppin/index.html?lang=en) · [Improved code](https://github.com/mevaser/hackathon-data-ruppin-forecast-service-calls/tree/engineering/forecast-quality) · [Test results](https://github.com/mevaser/hackathon-data-ruppin-forecast-service-calls/actions/runs/51670589882) · [Original version](https://github.com/mevaser/hackathon-data-ruppin-forecast-service-calls/tree/cbba2de7678a6283be328cb3cb1279d9778e3df3)**
+
+> **Engineering follow-up** — I compared daily forecasts in chronological order and tested how well closure probabilities matched observed outcomes.
+
 **3rd place at Ruppin Academic Center** · [Try the forecasting game and dashboard](https://mevaserzehoray.com/ruppin/index.html?lang=en) · [Competition slides](presentation/Hackathon%20Data.pdf)
 
 How many service requests should Emek Hefer expect, and how long might they take to resolve? Our team used historical municipal records to explore both questions. In the demo, make a prediction and compare it with the model and the actual outcome.
